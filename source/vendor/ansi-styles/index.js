@@ -212,7 +212,9 @@ function assembleStyles() {
 				let green;
 				let blue;
 
-				if (code >= 232) {
+				const isGrayscale = code >= 232;
+
+				if (isGrayscale) {
 					red = (((code - 232) * 10) + 8) / 255;
 					green = red;
 					blue = red;
@@ -235,7 +237,7 @@ function assembleStyles() {
 				// eslint-disable-next-line no-bitwise
 				let result = 30 + ((Math.round(blue) << 2) | (Math.round(green) << 1) | Math.round(red));
 
-				if (value === 2) {
+				if (isGrayscale ? value >= 1.5 : value === 2) {
 					result += 60;
 				}
 
